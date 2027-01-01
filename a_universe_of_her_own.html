@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Universe of Her Own</title>
+  <meta name="description" content="For someone who makes ordinary things feel a little more extraordinary." />
+
+  <!-- Editorial & Handwritten Google Fonts with Graceful Serif Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================================
+       1. DESIGN TOKENS — Editorial Ivory Celestial Stationery + Kathgolap
+       ====================================================================== */
+    :root {
+      --ivory: #FAF6F0;
+      --ivory-warm: #F6EFE6;
+      --ivory-card: #FFFDF9;
+      --rose: #C89298;
+      --rose-soft: #D8AAB0;
+      --rose-pale: rgba(200, 146, 152, 0.16);
+      --burgundy: #6E3541;
+      --burgundy-deep: #4E222C;
+      --ink: #3A2D2B;
+      --ink-soft: #5D4B47;
+      --ink-muted: #84706B;
+      --gold: #C9A96E;
+      --gold-light: #DFC694;
+      --gold-amber: #D49A45;
+      --gold-pale: rgba(201, 169, 110, 0.22);
+      --sage: #7E8F73;
+      --sage-light: #95A58A;
+      --stem: #745F53;
+
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-script: 'Pinyon Script', 'Cormorant Garamond', cursive;
+
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-paper: 0 24px 60px -18px rgba(78, 34, 44, 0.12), 0 4px 16px -4px rgba(58, 45, 43, 0.06);
+      --shadow-card: 0 14px 34px -12px rgba(78, 34, 44, 0.14);
+      --shadow-gold: 0 0 28px rgba(201, 169, 110, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      background: var(--ivory);
+      color: var(--ink);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(ellipse 80% 55% at 15% 12%, rgba(216, 170, 176, 0.14), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 88% 28%, rgba(201, 169, 110, 0.10), transparent 60%),
+        radial-gradient(ellipse 85% 60% at 50% 90%, rgba(126, 143, 115, 0.08), transparent 65%),
+        linear-gradient(180deg, var(--ivory) 0%, var(--ivory-warm) 50%, var(--ivory) 100%);
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    /* Subtle Cotton-Paper Grain Texture (Inline SVG Data URI) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+    }
+
+    body.preview-mode .edit-only {
+      display: none !important;
+    }
+
+    body.opening-locked {
+      overflow: hidden;
+    }
+
+    /* Ambient Starlight & Sparse Kathgolap Petal Canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Reading Progress Hairline */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--burgundy));
+      z-index: 900;
+      transition: width 120ms linear;
+    }
+
+    /* Discreet Chapter Navigation Bar (Appears after opening) */
+    #chapter-nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translate(-50%, -140%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.86);
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px -12px rgba(78, 34, 44, 0.16);
+      transition: transform 650ms var(--ease-silk), opacity 650ms var(--ease-silk);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #chapter-nav::-webkit-scrollbar { display: none; }
+    #chapter-nav.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #chapter-nav a {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 250ms ease, background 250ms ease;
+    }
+    #chapter-nav a:hover, #chapter-nav a:focus-visible {
+      color: var(--burgundy);
+      background: var(--rose-pale);
+      outline: none;
+    }
+
+    /* Typography & Layout Utilities */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: min(1080px, calc(100% - 2.4rem));
+      margin: 0 auto;
+    }
+    .container-narrow {
+      width: min(760px, calc(100% - 2.4rem));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .script-accent {
+      font-family: var(--font-script);
+      font-weight: 400;
+      color: var(--burgundy);
+    }
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 4.8vw, 3.45rem);
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+      color: var(--burgundy-deep);
+      margin: 0 0 1.2rem;
+    }
+    .section-subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.32rem);
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin: 0 auto;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 900ms var(--ease-silk), transform 900ms var(--ease-silk);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gentle Sway Keyframes */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.1deg); }
+    }
+    @keyframes gentleSwayFlip {
+      0%, 100% { transform: scale(-1, -1) rotate(0deg); }
+      50% { transform: scale(-1, -1) rotate(2.1deg); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkle 4.2s ease-in-out infinite;
+    }
+    .twinkle.d2 { animation-delay: -1.4s; animation-duration: 5.1s; }
+    .twinkle.d3 { animation-delay: -2.8s; animation-duration: 3.7s; }
+
+    /* ======================================================================
+       2. MERGED BOTANICAL + CELESTIAL SECTION DIVIDERS & CORNER VIGNETTES
+       ====================================================================== */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      width: min(560px, 86%);
+      margin: 4.5rem auto;
+      opacity: 0.92;
+      position: relative;
+      z-index: 2;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.58), transparent);
+    }
+    .corner-vignette {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 8px 18px rgba(78, 34, 44, 0.08));
+      animation: gentleSway 10s ease-in-out infinite;
+    }
+    .corner-vignette.tl {
+      top: 0;
+      left: 0;
+      width: clamp(135px, 22vw, 240px);
+      transform-origin: top left;
+    }
+    .corner-vignette.br {
+      bottom: 0;
+      right: 0;
+      width: clamp(135px, 22vw, 240px);
+      transform: scale(-1, -1);
+      transform-origin: center center;
+      animation: gentleSwayFlip 11s ease-in-out infinite;
+    }
+
+    /* ======================================================================
+       3. OPENING EXPERIENCE — 3D Animated Wax-Seal Envelope
+       ====================================================================== */
+    #opening-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 45%, rgba(255, 253, 249, 0.98) 0%, rgba(246, 239, 230, 0.98) 65%, rgba(236, 224, 214, 0.99) 100%);
+      transition: opacity 950ms var(--ease-silk), visibility 950ms var(--ease-silk);
+      overflow: hidden;
+    }
+    #opening-overlay.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .opening-constellation {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.52;
+    }
+    .opening-copy {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      margin-bottom: 2.2rem;
+      max-width: 540px;
+    }
+    .opening-copy h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.75rem, 4.2vw, 2.55rem);
+      line-height: 1.28;
+      color: var(--burgundy-deep);
+      margin: 0 0 0.7rem;
+      letter-spacing: 0.01em;
+    }
+    .opening-copy p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2vw, 1.24rem);
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* 3D Envelope Stage */
+    .envelope-stage {
+      position: relative;
+      z-index: 4;
+      perspective: 1200px;
+      margin: 0.6rem auto 1.4rem;
+    }
+    .envelope {
+      position: relative;
+      width: min(350px, 84vw);
+      height: 230px;
+      cursor: pointer;
+      transition: transform 600ms var(--ease-silk);
+    }
+    .envelope:hover:not(.opened) {
+      transform: translateY(-4px);
+    }
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #F5ECE3 0%, #EADCD0 100%);
+      border: 1px solid rgba(201, 169, 110, 0.55);
+      box-shadow: 0 28px 55px -18px rgba(78, 34, 44, 0.25), 0 6px 18px rgba(58, 45, 43, 0.08);
+    }
+    /* Burgundy inner lining visible when opened */
+    .envelope-lining {
+      position: absolute;
+      inset: 4px 4px auto 4px;
+      height: 112px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(201, 169, 110, 0.16), transparent 65%),
+        linear-gradient(180deg, var(--burgundy-deep) 0%, var(--burgundy) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      opacity: 0.94;
+      z-index: 1;
+    }
+    /* Inner Parchment Letter Card */
+    .envelope-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 196px;
+      background: var(--ivory-card);
+      border: 1px solid rgba(201, 169, 110, 0.52);
+      border-radius: 4px;
+      padding: 1.5rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 2;
+      box-shadow: 0 8px 24px rgba(78, 34, 44, 0.12);
+      transition: transform 950ms 380ms var(--ease-silk), box-shadow 800ms ease;
+    }
+    .envelope-letter::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 169, 110, 0.28);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .envelope-letter-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.08rem, 2.8vw, 1.28rem);
+      line-height: 1.45;
+      color: var(--burgundy-deep);
+      margin: 0.5rem 0 0;
+    }
+    /* Tucked Kathgolap blooms peeking as flap opens */
+    .envelope-bloom {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(78, 34, 44, 0.15));
+      transition: opacity 700ms 420ms ease, transform 900ms 420ms var(--ease-silk);
+    }
+    .envelope-bloom.l { left: -18px; top: 18px; transform: rotate(-25deg) scale(0.7); }
+    .envelope-bloom.r { right: -18px; top: 24px; transform: rotate(28deg) scale(0.7); }
+
+    /* Front Triangular Pocket */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #FAF3EB 0%, #EFE2D6 100%);
+      clip-path: polygon(0 0, 50% 56%, 0 100%);
+      border-right: 1px solid rgba(201, 169, 110, 0.25);
+    }
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(225deg, #FAF3EB 0%, #ECDDD0 100%);
+      clip-path: polygon(100% 0, 50% 56%, 100% 100%);
+    }
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 6px;
+      background: linear-gradient(0deg, #F3E7DB 0%, #FBF6F0 100%);
+      clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+      border-top: 1px solid rgba(201, 169, 110, 0.35);
+    }
+    /* Animated Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 126px;
+      z-index: 5;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 820ms var(--ease-silk), z-index 0s 380ms;
+      pointer-events: none;
+    }
+    .envelope-flap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #F7EFE7 0%, #EDE0D3 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.55);
+      filter: drop-shadow(0 6px 10px rgba(78, 34, 44, 0.08));
+    }
+
+    /* Burgundy Wax Seal with Merged Kathgolap + Star Crest */
+    .wax-seal-btn {
+      position: absolute;
+      top: 112px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 66px;
+      height: 66px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 30%, #8A4553 0%, var(--burgundy) 52%, var(--burgundy-deep) 100%);
+      box-shadow: 0 8px 20px rgba(78, 34, 44, 0.38), inset 0 2px 4px rgba(255, 232, 210, 0.22), 0 0 0 2px rgba(201, 169, 110, 0.38);
+      transition: transform 420ms var(--ease-silk), opacity 420ms ease, box-shadow 420ms ease;
+    }
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+      box-shadow: 0 10px 26px rgba(78, 34, 44, 0.45), 0 0 0 6px rgba(201, 169, 110, 0.16);
+    }
+
+    /* Opened Envelope State */
+    .envelope.opened .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.55);
+      pointer-events: none;
+    }
+    .envelope.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope.opened .envelope-letter {
+      transform: translateY(-92px);
+      z-index: 4;
+      box-shadow: 0 22px 45px -12px rgba(78, 34, 44, 0.2);
+    }
+    .envelope.opened .envelope-bloom.l {
+      opacity: 1;
+      transform: translate(-8px, -24px) rotate(-14deg) scale(1);
+    }
+    .envelope.opened .envelope-bloom.r {
+      opacity: 1;
+      transform: translate(10px, -22px) rotate(18deg) scale(0.96);
+    }
+
+    .open-hint {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 0.4rem;
+      transition: opacity 400ms ease;
+    }
+    .enter-btn {
+      position: relative;
+      z-index: 4;
+      margin-top: 1.35rem;
+      padding: 0.78rem 2rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(255, 253, 249, 0.96), rgba(246, 239, 230, 0.96));
+      color: var(--burgundy-deep);
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      box-shadow: 0 12px 26px -10px rgba(78, 34, 44, 0.22);
+      transition: opacity 700ms 520ms ease, transform 700ms 520ms var(--ease-silk), background 280ms ease, color 280ms ease;
+    }
+    .enter-btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .enter-btn:hover {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-color: var(--burgundy);
+    }
+
+    /* ======================================================================
+       4. HERO SECTION
+       ====================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 0 4.5rem;
+      overflow: hidden;
+    }
+    .hero-constellation-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.45;
+      z-index: 0;
+    }
+    .hero-date-tag {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.8rem, 7.6vw, 5.2rem);
+      line-height: 1.08;
+      color: var(--burgundy-deep);
+      margin: 0 0 1rem;
+      letter-spacing: -0.015em;
+    }
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.18rem, 2.5vw, 1.55rem);
+      color: var(--ink-soft);
+      max-width: 48ch;
+      margin: 0 auto 2.8rem;
+    }
+    .epigraph-box {
+      position: relative;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 2rem 2.2rem;
+      border-top: 1px solid rgba(201, 169, 110, 0.45);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.45);
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.52), rgba(246, 239, 230, 0.35));
+    }
+    .epigraph-box blockquote {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.18rem, 2.2vw, 1.44rem);
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    /* ======================================================================
+       5. BIRTHDAY DEDICATION & HEIRLOOM LETTER
+       ====================================================================== */
+    .dedication-section {
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .dedication-body {
+      text-align: left;
+      max-width: 68ch;
+      margin: 2.2rem auto 0;
+      font-size: clamp(1rem, 1.5vw, 1.09rem);
+      line-height: 1.92;
+      color: var(--ink);
+    }
+    .dedication-body p { margin: 0 0 1.45rem; }
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 4.1rem;
+      line-height: 0.78;
+      padding: 0.18rem 0.6rem 0 0;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* Heirloom Deckle-Edged Cotton-Paper Letter */
+    .letter-section {
+      padding: 2rem 0 3rem;
+    }
+    .letter-sheet {
+      position: relative;
+      background: var(--ivory-card);
+      border: 1px solid rgba(201, 169, 110, 0.42);
+      border-radius: 6px;
+      padding: clamp(2.2rem, 5.5vw, 4.4rem) clamp(1.5rem, 5vw, 4rem);
+      box-shadow: var(--shadow-paper);
+      overflow: hidden;
+    }
+    .letter-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(201, 169, 110, 0.24);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .letter-watermark {
+      position: absolute;
+      right: -12px;
+      bottom: -14px;
+      width: clamp(160px, 26vw, 230px);
+      opacity: 0.1;
+      pointer-events: none;
+    }
+    .letter-constellation-corner {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 110px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .letter-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .letter-date {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .letter-salutation {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      color: var(--burgundy);
+      margin: 0.8rem 0 1.4rem;
+      line-height: 1.2;
+    }
+    .letter-content {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(0.98rem, 1.45vw, 1.07rem);
+      line-height: 1.96;
+      color: var(--ink);
+    }
+    .letter-content p { margin: 0 0 1.45rem; }
+    .letter-signoff {
+      margin-top: 2.6rem;
+      text-align: right;
+      position: relative;
+      z-index: 2;
+    }
+    .letter-signoff .closing-line {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--ink-soft);
+      margin: 0 0 0.35rem;
+    }
+    .letter-signoff .signature {
+      font-family: var(--font-script);
+      font-size: clamp(2.1rem, 4vw, 2.6rem);
+      color: var(--burgundy);
+      margin: 0;
+    }
+
+    /* ======================================================================
+       6. THE LITTLE THINGS — 3D Flip Cards
+       ====================================================================== */
+    .cards-section {
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.8rem;
+      text-align: left;
+    }
+    .flip-card {
+      perspective: 1100px;
+      height: 270px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 780ms var(--ease-silk);
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 6px;
+      padding: 1.65rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(201, 169, 110, 0.38);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .flip-front {
+      background: linear-gradient(155deg, var(--ivory-card) 0%, #F7EFE5 100%);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, var(--burgundy-deep) 0%, var(--burgundy) 100%);
+      color: var(--ivory);
+      border-color: rgba(201, 169, 110, 0.55);
+    }
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      color: var(--burgundy-deep);
+      margin: 0.45rem 0 0.35rem;
+    }
+    .card-subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .flip-back p {
+      font-size: 0.96rem;
+      line-height: 1.72;
+      margin: auto 0;
+      color: rgba(250, 246, 240, 0.94);
+    }
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .card-action-btn {
+      background: transparent;
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      color: var(--burgundy);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 220ms ease, color 220ms ease;
+    }
+    .card-action-btn:hover {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-color: var(--burgundy);
+    }
+    .section-tools {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .soft-pill-btn {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.6);
+      background: var(--ivory-card);
+      color: var(--burgundy-deep);
+      cursor: pointer;
+      box-shadow: 0 6px 18px -10px rgba(78, 34, 44, 0.16);
+      transition: all 240ms ease;
+    }
+    .soft-pill-btn:hover {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-color: var(--burgundy);
+    }
+
+    /* ======================================================================
+       7. PHOTO EXPERIENCE — Polaroid Editorial Layout & Lightbox
+       ====================================================================== */
+    .gallery-section {
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 2.2rem 1.8rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+    .polaroid {
+      position: relative;
+      margin: 0;
+      background: var(--ivory-card);
+      padding: 0.95rem 0.95rem 2rem;
+      border: 1px solid rgba(201, 169, 110, 0.34);
+      border-radius: 3px;
+      box-shadow: 0 18px 36px -14px rgba(58, 45, 43, 0.18);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 520ms var(--ease-silk), box-shadow 520ms ease;
+      cursor: pointer;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.02);
+      box-shadow: 0 26px 48px -16px rgba(78, 34, 44, 0.24);
+      z-index: 4;
+    }
+    /* Delicate Washi Tape accent */
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 62px;
+      height: 19px;
+      background: rgba(223, 198, 148, 0.36);
+      border: 1px solid rgba(201, 169, 110, 0.26);
+      backdrop-filter: blur(2px);
+      z-index: 3;
+    }
+    .polaroid-corner-bloom {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 3px 6px rgba(58, 45, 43, 0.15));
+    }
+    .polaroid-corner-bloom.tr { top: -11px; right: -11px; transform: rotate(16deg); }
+    .polaroid-corner-bloom.bl { bottom: -10px; left: -11px; transform: rotate(-20deg); }
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: linear-gradient(155deg, #F6EFE6 0%, #EDE3D7 100%);
+      border: 1px solid rgba(201, 169, 110, 0.22);
+      display: grid;
+      place-items: center;
+    }
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-placeholder {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.7rem;
+      color: var(--ink-muted);
+    }
+    .polaroid-placeholder span {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+    .polaroid figcaption {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .polaroid-caption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: var(--burgundy-deep);
+      margin: 0;
+    }
+    .polaroid-date {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.25rem;
+    }
+
+    /* Full-Screen Lightbox (Zero Crop / Natural Aspect Ratio) */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(34, 22, 24, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 320ms ease, visibility 320ms ease;
+    }
+    #lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: min(92vw, 960px);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      border-radius: 3px;
+      border: 6px solid var(--ivory-card);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-caption {
+      color: var(--ivory);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+    .lightbox-meta {
+      color: var(--gold-light);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+    .lb-btn {
+      position: fixed;
+      background: rgba(255, 253, 249, 0.12);
+      border: 1px solid rgba(223, 198, 148, 0.45);
+      color: var(--ivory);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.25rem;
+      transition: background 220ms ease;
+    }
+    .lb-btn:hover { background: rgba(201, 169, 110, 0.35); }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { top: 50%; left: 18px; transform: translateY(-50%); }
+    .lb-next { top: 50%; right: 18px; transform: translateY(-50%); }
+
+    /* ======================================================================
+       8. A COLLECTION OF WISHES — Constellation Floating Notes
+       ====================================================================== */
+    .wishes-section {
+      padding: 2rem 0;
+      text-align: center;
+      position: relative;
+    }
+    .wishes-wrap {
+      position: relative;
+      margin-top: 3rem;
+    }
+    .wishes-constellation-line {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 0;
+    }
+    .wishes-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      text-align: left;
+    }
+    .wish-note {
+      position: relative;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid rgba(201, 169, 110, 0.38);
+      border-radius: 6px;
+      padding: 1.45rem 1.45rem 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -14px rgba(78, 34, 44, 0.14);
+      transition: transform 360ms var(--ease-silk), border-color 300ms ease, box-shadow 300ms ease;
+    }
+    .wish-note:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 36px -14px rgba(78, 34, 44, 0.2), var(--shadow-gold);
+    }
+    .wish-bloom-node {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 24px;
+      height: 24px;
+      opacity: 0.52;
+      transition: transform 500ms var(--ease-silk), opacity 400ms ease;
+    }
+    .wish-note.opened .wish-bloom-node {
+      opacity: 1;
+      transform: rotate(36deg) scale(1.16);
+    }
+    .wish-num {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+    .wish-headline {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.24rem;
+      line-height: 1.36;
+      color: var(--burgundy-deep);
+      margin: 0;
+      padding-right: 1.6rem;
+    }
+    .wish-reflection {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: var(--ink-soft);
+      transition: max-height 520ms var(--ease-silk), opacity 420ms ease, margin-top 400ms ease;
+    }
+    .wish-note.opened .wish-reflection {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(201, 169, 110, 0.4);
+    }
+
+    /* ======================================================================
+       9. SECRET LITTLE SECTION — Closed Spiral Bud Blooming into Full Kathgolap
+       ====================================================================== */
+    .secret-section {
+      padding: 3rem 0;
+      text-align: center;
+    }
+    .secret-card {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(2.2rem, 5vw, 3.6rem) clamp(1.5rem, 4vw, 2.8rem);
+      border: 1px dashed rgba(201, 169, 110, 0.65);
+      border-radius: 8px;
+      background: linear-gradient(160deg, rgba(255, 253, 249, 0.82), rgba(246, 239, 230, 0.76));
+      box-shadow: var(--shadow-paper);
+    }
+    .secret-trigger-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.5rem;
+    }
+    .secret-medallion {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(255, 253, 249, 0.98) 0%, rgba(242, 230, 212, 0.85) 65%, rgba(201, 169, 110, 0.25) 100%);
+      border: 1px solid rgba(201, 169, 110, 0.55);
+      box-shadow: 0 12px 30px -10px rgba(78, 34, 44, 0.22);
+      transition: transform 600ms var(--ease-silk), box-shadow 600ms ease;
+    }
+    .secret-trigger-btn:hover .secret-medallion {
+      transform: scale(1.06);
+      box-shadow: 0 16px 34px -8px rgba(201, 169, 110, 0.42);
+    }
+    .secret-bud-svg, .secret-bloom-svg {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      transition: opacity 850ms var(--ease-silk), transform 950ms var(--ease-silk);
+    }
+    .secret-bud-svg {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    .secret-bloom-svg {
+      opacity: 0;
+      transform: scale(0.45) rotate(-42deg);
+    }
+    .secret-trigger-btn[aria-expanded="true"] .secret-medallion {
+      box-shadow: 0 0 38px rgba(230, 184, 106, 0.5), 0 0 0 10px rgba(201, 169, 110, 0.12);
+    }
+    .secret-trigger-btn[aria-expanded="true"] .secret-bud-svg {
+      opacity: 0;
+      transform: scale(0.4) rotate(24deg);
+    }
+    .secret-trigger-btn[aria-expanded="true"] .secret-bloom-svg {
+      opacity: 1;
+      transform: scale(1.08) rotate(0deg);
+    }
+    .secret-cta-pill {
+      margin-top: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.52rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--burgundy-deep);
+      background: var(--ivory-card);
+      transition: background 240ms ease, color 240ms ease;
+    }
+    .secret-trigger-btn:hover .secret-cta-pill {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-color: var(--burgundy);
+    }
+    .secret-chamber {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 900ms var(--ease-silk), opacity 800ms ease, margin-top 600ms ease;
+    }
+    .secret-chamber.open {
+      max-height: 620px;
+      opacity: 1;
+      margin-top: 2rem;
+    }
+    .secret-chamber p {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 2vw, 1.28rem);
+      line-height: 1.76;
+      color: var(--ink);
+      margin: 0 0 1.2rem;
+    }
+    .secret-chamber .secret-whisper {
+      font-style: italic;
+      color: var(--burgundy);
+    }
+
+    /* ======================================================================
+       10. CLOSING SECTION — Celestial Arc + Blooming Kathgolap Branch
+       ====================================================================== */
+    .closing-section {
+      padding: 3rem 0 6.5rem;
+      text-align: center;
+    }
+    .closing-body {
+      max-width: 66ch;
+      margin: 1.8rem auto 2.2rem;
+      font-size: clamp(1rem, 1.45vw, 1.08rem);
+      line-height: 1.9;
+      color: var(--ink);
+    }
+    .closing-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.28rem, 2.5vw, 1.65rem);
+      line-height: 1.48;
+      color: var(--burgundy-deep);
+      max-width: 36ch;
+      margin: 2rem auto 2.6rem;
+    }
+    .closing-finale-svg {
+      width: min(360px, 86vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 2.4rem;
+    }
+    .colophon {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      margin-top: 1.4rem;
+    }
+
+    /* ======================================================================
+       11. FLOATING CONTROLS — Music Pill & Discreet Personalize Trigger
+       ====================================================================== */
+    #music-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 850;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.62rem 1.08rem;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.58);
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--burgundy-deep);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 28px -10px rgba(78, 34, 44, 0.22);
+      transition: transform 240ms ease, background 240ms ease, color 240ms ease;
+    }
+    #music-toggle:hover {
+      transform: translateY(-2px);
+      background: var(--burgundy);
+      color: var(--ivory);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars span {
+      width: 2px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 200ms ease;
+    }
+    #music-toggle.playing .eq-bars span:nth-child(1) { animation: eq 0.9s ease-in-out infinite; }
+    #music-toggle.playing .eq-bars span:nth-child(2) { animation: eq 1.15s ease-in-out -0.25s infinite; }
+    #music-toggle.playing .eq-bars span:nth-child(3) { animation: eq 0.8s ease-in-out -0.45s infinite; }
+    @keyframes eq {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    #personalize-btn {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 850;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.56rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.4);
+      background: rgba(255, 253, 249, 0.82);
+      color: var(--ink-muted);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      opacity: 0.72;
+      transition: opacity 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+    #personalize-btn:hover {
+      opacity: 1;
+      color: var(--burgundy);
+      border-color: var(--gold);
+    }
+
+    /* ======================================================================
+       12. MODALS — Card Editor, Gallery Customizer, Personalize & Toast
+       ====================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1400;
+      background: rgba(42, 28, 30, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 280ms ease, visibility 280ms ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-panel {
+      width: min(540px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--ivory-card);
+      border: 1px solid rgba(201, 169, 110, 0.55);
+      border-radius: 8px;
+      padding: 1.85rem 1.7rem;
+      box-shadow: 0 30px 70px -18px rgba(42, 28, 30, 0.35);
+      text-align: left;
+    }
+    .modal-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--burgundy-deep);
+      margin: 0 0 0.4rem;
+    }
+    .modal-panel .modal-note {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.2rem;
+      line-height: 1.55;
+    }
+    .field-group {
+      margin-bottom: 1rem;
+    }
+    .field-group label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 0.32rem;
+    }
+    .field-group input[type="text"],
+    .field-group textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: var(--ivory);
+      border: 1px solid rgba(201, 169, 110, 0.48);
+      border-radius: 4px;
+      padding: 0.62rem 0.78rem;
+      transition: border-color 200ms ease;
+    }
+    .field-group input[type="text"]:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--burgundy);
+    }
+    .field-group textarea { min-height: 92px; resize: vertical; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1.3rem;
+      flex-wrap: wrap;
+    }
+    .drop-zone {
+      border: 1px dashed rgba(201, 169, 110, 0.75);
+      border-radius: 6px;
+      padding: 1.2rem;
+      text-align: center;
+      background: var(--ivory);
+      cursor: pointer;
+      color: var(--ink-soft);
+      font-family: var(--font-display);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .drop-zone.dragover { background: var(--rose-pale); border-color: var(--burgundy); }
+    .gallery-edit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .gallery-edit-item {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 0.65rem;
+      align-items: center;
+      padding: 0.55rem;
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      border-radius: 4px;
+      background: var(--ivory);
+    }
+    .gallery-edit-item img, .gallery-edit-thumb-empty {
+      width: 48px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: #EDE3D7;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    #toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translate(-50%, -18px);
+      z-index: 1600;
+      padding: 0.62rem 1.25rem;
+      border-radius: 999px;
+      background: var(--burgundy-deep);
+      color: var(--ivory);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease, transform 280ms var(--ease-silk);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 640px) {
+      .hero-section { padding-top: 6rem; min-height: 84vh; }
+      .epigraph-box { padding: 1.5rem 1.2rem; }
+      .polaroid-grid { gap: 2rem; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+      #personalize-btn span { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="opening-locked">
+
+  <!-- ======================================================================
+       INLINE SVG SPRITE LIBRARY — Kathgolap (Plumeria) + Celestial Elements
+       Authentic 5-petal overlapping pinwheel geometry, ivory-cream cupped petals,
+       radiant champagne-amber watercolor throat (#E6B86A -> #D49A45), dusty-rose
+       blush edges (#D8A0A6), spiral buds & veined sage-olive leaves (#7E8F73).
+       ====================================================================== -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="kg-petal-grad" cx="50%" cy="88%" r="90%">
+        <stop offset="0%" stop-color="#D49A45" />
+        <stop offset="18%" stop-color="#E6B86A" />
+        <stop offset="38%" stop-color="#F6DFAC" />
+        <stop offset="70%" stop-color="#FFFDF9" />
+        <stop offset="90%" stop-color="#F5ECE3" />
+        <stop offset="100%" stop-color="#D8A0A6" stop-opacity="0.9" />
+      </radialGradient>
+      <radialGradient id="kg-center-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#D49A45" />
+        <stop offset="50%" stop-color="#E6B86A" />
+        <stop offset="100%" stop-color="#F6DFAC" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="kg-leaf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#95A58A" />
+        <stop offset="55%" stop-color="#7E8F73" />
+        <stop offset="100%" stop-color="#5E6D55" />
+      </linearGradient>
+      <linearGradient id="kg-bud-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#7E8F73" />
+        <stop offset="32%" stop-color="#FAF6F0" />
+        <stop offset="78%" stop-color="#D8A0A6" />
+        <stop offset="100%" stop-color="#9E5E68" />
+      </linearGradient>
+
+      <!-- Single Cupped Pinwheel Petal -->
+      <g id="kg-single-petal">
+        <path
+          d="M50 50 C42 39, 34 25, 40 12 C44 4, 58 4, 65 11 C74 21, 66 38, 50 50 Z"
+          fill="url(#kg-petal-grad)"
+          stroke="#B9976B"
+          stroke-width="0.85"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M42 15 C46 9, 55 8, 61 13"
+          stroke="#FFFFFF"
+          stroke-width="0.8"
+          stroke-opacity="0.72"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </g>
+
+      <!-- Full 5-Petal Kathgolap Blossom -->
+      <symbol id="kathgolap-bloom" viewBox="0 0 100 100">
+        <g transform="rotate(0 50 50)"><use href="#kg-single-petal"/></g>
+        <g transform="rotate(72 50 50)"><use href="#kg-single-petal"/></g>
+        <g transform="rotate(144 50 50)"><use href="#kg-single-petal"/></g>
+        <g transform="rotate(216 50 50)"><use href="#kg-single-petal"/></g>
+        <g transform="rotate(288 50 50)"><use href="#kg-single-petal"/></g>
+        <circle cx="50" cy="50" r="11" fill="url(#kg-center-glow)" />
+        <circle cx="50" cy="50" r="3" fill="#D49A45" fill-opacity="0.6" />
+      </symbol>
+
+      <!-- Closed Spiral Kathgolap Bud -->
+      <symbol id="kathgolap-bud" viewBox="0 0 60 60">
+        <path d="M30 52 C30 46, 30 40, 30 35" stroke="#7E8F73" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M23 39 C20 30, 22 16, 30 6 C37 16, 40 30, 36 39 Z" fill="url(#kg-bud-grad)" stroke="#9A7478" stroke-width="0.8"/>
+        <path d="M24 34 C28 24, 32 16, 30 8" stroke="#FAF6F0" stroke-width="0.75" stroke-opacity="0.75" fill="none"/>
+        <path d="M34 36 C32 28, 28 20, 25 14" stroke="#C89298" stroke-width="0.65" stroke-opacity="0.5" fill="none"/>
+      </symbol>
+
+      <!-- Merged Vignette: Champagne-Gold Constellation Line + Kathgolap Sprig -->
+      <symbol id="kathgolap-celestial-sprig" viewBox="0 0 240 190">
+        <!-- Hairline Champagne-Gold Constellation Overlay -->
+        <g stroke="#C9A96E" stroke-width="0.75" stroke-opacity="0.55" fill="none">
+          <path d="M28 32 L84 18 L142 38 L194 22" stroke-dasharray="3 3"/>
+          <path d="M84 18 L112 72"/>
+        </g>
+        <circle cx="28" cy="32" r="2.2" fill="#C9A96E" class="twinkle"/>
+        <circle cx="84" cy="18" r="2.8" fill="#DFC694" class="twinkle d2"/>
+        <circle cx="142" cy="38" r="1.9" fill="#C9A96E" class="twinkle d3"/>
+        <circle cx="194" cy="22" r="2.5" fill="#DFC694" class="twinkle"/>
+        <!-- Fine-Line Gold Botanical Tendril -->
+        <path d="M18 176 C44 148, 72 128, 126 112" stroke="#C9A96E" stroke-width="0.8" stroke-opacity="0.45" fill="none"/>
+        <!-- Woody Stem -->
+        <path d="M10 172 C48 134, 92 98, 152 62 C172 50, 192 44, 210 40" stroke="#745F53" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M78 108 C66 86, 58 68, 48 48" stroke="#745F53" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- Veined Sage-Olive Leaves -->
+        <g transform="translate(22,86) rotate(-32)">
+          <path d="M0 0 C18 -14, 52 -16, 76 0 C52 16, 18 14, 0 0 Z" fill="url(#kg-leaf-grad)" stroke="#5E6D55" stroke-width="0.7"/>
+          <path d="M4 0 L70 0" stroke="#FAF6F0" stroke-width="0.65" stroke-opacity="0.55"/>
+        </g>
+        <g transform="translate(124,108) rotate(26)">
+          <path d="M0 0 C16 -11, 46 -12, 68 0 C46 12, 16 11, 0 0 Z" fill="url(#kg-leaf-grad)" stroke="#5E6D55" stroke-width="0.7"/>
+          <path d="M4 0 L62 0" stroke="#FAF6F0" stroke-width="0.6" stroke-opacity="0.5"/>
+        </g>
+        <!-- Spiral Bud -->
+        <use href="#kathgolap-bud" x="176" y="14" width="38" height="38" transform="rotate(20 195 33)"/>
+        <!-- Overlapping Kathgolap Blossoms -->
+        <use href="#kathgolap-bloom" x="16" y="20" width="76" height="76"/>
+        <use href="#kathgolap-bloom" x="88" y="24" width="88" height="88"/>
+        <use href="#kathgolap-bloom" x="150" y="54" width="54" height="54"/>
+      </symbol>
+
+      <!-- Tiny 4-Point Celestial Star -->
+      <symbol id="tiny-star" viewBox="0 0 24 24">
+        <path d="M12 1 L13.8 9.2 L22 12 L13.8 14.8 L12 23 L10.2 14.8 L2 12 L10.2 9.2 Z" fill="#C9A96E"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Ambient Canvas (Golden Starlight Dust + Very Sparse Translucent Kathgolap Petals) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Reading Progress Line -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Discreet Chapter Navigation Bar -->
+  <nav id="chapter-nav" aria-label="Chapters">
+    <a href="#dedication">Dedication</a>
+    <a href="#letter">The Letter</a>
+    <a href="#little-things">Little Things</a>
+    <a href="#gallery">Moments</a>
+    <a href="#wishes">Wishes</a>
+    <a href="#secret">One Last Thing</a>
+  </nav>
+
+  <!-- ======================================================================
+       1. OPENING EXPERIENCE — Full-Screen 3D Wax-Seal Envelope
+       ====================================================================== -->
+  <div id="opening-overlay" role="dialog" aria-modal="true" aria-label="Opening Birthday Envelope">
+    <!-- Corner Vignettes Merging Constellation Lines & Kathgolap Sprigs -->
+    <svg class="corner-vignette tl" viewBox="0 0 240 190" aria-hidden="true">
+      <use href="#kathgolap-celestial-sprig" width="240" height="190"/>
+    </svg>
+    <svg class="corner-vignette br" viewBox="0 0 240 190" aria-hidden="true">
+      <use href="#kathgolap-celestial-sprig" width="240" height="190"/>
+    </svg>
+
+    <!-- Delicate Celestial Constellation Background -->
+    <svg class="opening-constellation" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#C9A96E" stroke-width="0.6" stroke-opacity="0.48">
+        <path d="M180 180 L280 130 L390 190 L470 120"/>
+        <path d="M780 610 L890 540 L1020 590 L1090 510"/>
+        <path d="M220 590 L310 640 L370 570"/>
+      </g>
+      <circle cx="180" cy="180" r="2.2" fill="#C9A96E" class="twinkle"/>
+      <circle cx="280" cy="130" r="2.6" fill="#DFC694" class="twinkle d2"/>
+      <circle cx="390" cy="190" r="1.8" fill="#C9A96E" class="twinkle d3"/>
+      <circle cx="470" cy="120" r="2.4" fill="#C9A96E" class="twinkle"/>
+      <circle cx="780" cy="610" r="2.2" fill="#C9A96E" class="twinkle d2"/>
+      <circle cx="890" cy="540" r="2.8" fill="#DFC694" class="twinkle"/>
+      <circle cx="1020" cy="590" r="1.9" fill="#C9A96E" class="twinkle d3"/>
+      <circle cx="1090" cy="510" r="2.3" fill="#C9A96E" class="twinkle d2"/>
+      <circle cx="220" cy="590" r="1.8" fill="#C9A96E" class="twinkle"/>
+      <circle cx="310" cy="640" r="2.3" fill="#DFC694" class="twinkle d2"/>
+    </svg>
+
+    <div class="opening-copy">
+      <h1>Before anything else,<br/>today deserves a little more attention.</h1>
+      <p>There’s something I made for you.</p>
+    </div>
+
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open birthday envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-lining"></div>
+
+        <!-- Tucked Kathgolap blooms peeking beneath the flap as it opens -->
+        <svg class="envelope-bloom l" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#kathgolap-bloom" width="100" height="100"/>
+        </svg>
+        <svg class="envelope-bloom r" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#kathgolap-bloom" width="100" height="100"/>
+        </svg>
+
+        <div class="envelope-letter">
+          <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true" style="opacity:0.88;">
+            <use href="#kathgolap-bloom" width="100" height="100"/>
+          </svg>
+          <p class="envelope-letter-quote">To the person who deserves a thousand beautiful words...</p>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Burgundy Wax Seal Embossed with Merged Kathgolap + Star Crest -->
+        <button class="wax-seal-btn" id="wax-seal-btn" type="button" aria-label="Break wax seal to open envelope">
+          <svg width="42" height="42" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <!-- Fine Celestial Ring -->
+            <circle cx="50" cy="50" r="40" stroke="#DFC694" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.88"/>
+            <circle cx="50" cy="10" r="2.2" fill="#DFC694"/>
+            <circle cx="50" cy="90" r="2.2" fill="#DFC694"/>
+            <!-- 5-Petal Kathgolap Pinwheel Outline -->
+            <g stroke="#DFC694" stroke-width="2.4" fill="none" stroke-linejoin="round">
+              <path d="M50 50 C44 42, 38 30, 42 20 C46 13, 56 13, 62 19 C69 27, 63 41, 50 50 Z" transform="rotate(0 50 50)"/>
+              <path d="M50 50 C44 42, 38 30, 42 20 C46 13, 56 13, 62 19 C69 27, 63 41, 50 50 Z" transform="rotate(72 50 50)"/>
+              <path d="M50 50 C44 42, 38 30, 42 20 C46 13, 56 13, 62 19 C69 27, 63 41, 50 50 Z" transform="rotate(144 50 50)"/>
+              <path d="M50 50 C44 42, 38 30, 42 20 C46 13, 56 13, 62 19 C69 27, 63 41, 50 50 Z" transform="rotate(216 50 50)"/>
+              <path d="M50 50 C44 42, 38 30, 42 20 C46 13, 56 13, 62 19 C69 27, 63 41, 50 50 Z" transform="rotate(288 50 50)"/>
+            </g>
+            <!-- Central Star -->
+            <path d="M50 42 L52.2 47.8 L58 50 L52.2 52.2 L50 58 L47.8 52.2 L42 50 L47.8 47.8 Z" fill="#DFC694"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="open-hint" id="open-hint">Click to open.</div>
+    <button class="enter-btn" id="enter-btn" type="button">Enter A Universe of Her Own</button>
+  </div>
+
+  <!-- ======================================================================
+       MAIN EDITORIAL EXPERIENCE
+       ====================================================================== -->
+  <main id="main-content">
+
+    <!-- 2. HERO / IDENTITY -->
+    <section class="hero-section" id="hero">
+      <svg class="corner-vignette tl" viewBox="0 0 240 190" aria-hidden="true" style="opacity:0.9;">
+        <use href="#kathgolap-celestial-sprig" width="240" height="190"/>
+      </svg>
+
+      <svg class="hero-constellation-bg" viewBox="0 0 1200 720" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="#C9A96E" stroke-width="0.65" stroke-opacity="0.42">
+          <path d="M820 140 L920 100 L1030 165 L1095 95"/>
+          <path d="M920 100 L950 215 L1030 165"/>
+          <path d="M140 520 L250 480 L340 550"/>
+        </g>
+        <circle cx="820" cy="140" r="2.2" fill="#C9A96E" class="twinkle"/>
+        <circle cx="920" cy="100" r="2.8" fill="#DFC694" class="twinkle d2"/>
+        <circle cx="1030" cy="165" r="2" fill="#C9A96E" class="twinkle d3"/>
+        <circle cx="1095" cy="95" r="2.5" fill="#C9A96E" class="twinkle"/>
+        <circle cx="950" cy="215" r="1.8" fill="#C9A96E" class="twinkle d2"/>
+        <circle cx="140" cy="520" r="2" fill="#C9A96E" class="twinkle d3"/>
+        <circle cx="250" cy="480" r="2.4" fill="#DFC694" class="twinkle"/>
+      </svg>
+
+      <div class="container">
+        <span class="hero-date-tag" id="hero-date-tag">A day worth keeping</span>
+        <h1 class="hero-title">A Universe of Her Own</h1>
+        <p class="hero-subtitle">For someone who makes ordinary things feel a little more extraordinary.</p>
+
+        <div class="epigraph-box reveal">
+          <blockquote>
+            “Some people are difficult to describe, not because there aren’t enough words, but because ordinary words were never designed to explain everything they make you feel.”
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merged Divider A: Hairline Gold Rule + Central Tiny Constellation Flanked by Kathgolap Buds -->
+    <div class="section-divider reveal" aria-hidden="true">
+      <div class="divider-line"></div>
+      <svg width="26" height="26" viewBox="0 0 60 60" style="transform:rotate(-55deg);opacity:0.88;">
+        <use href="#kathgolap-bud" width="60" height="60"/>
+      </svg>
+      <svg width="78" height="28" viewBox="0 0 80 28" fill="none">
+        <path d="M6 16 L26 8 L44 18 L74 10" stroke="#C9A96E" stroke-width="0.9" stroke-opacity="0.7"/>
+        <circle cx="6" cy="16" r="2" fill="#C9A96E"/>
+        <circle cx="26" cy="8" r="2.6" fill="#DFC694" class="twinkle"/>
+        <circle cx="44" cy="18" r="2.2" fill="#C9A96E" class="twinkle d2"/>
+        <circle cx="74" cy="10" r="1.9" fill="#C9A96E"/>
+      </svg>
+      <svg width="26" height="26" viewBox="0 0 60 60" style="transform:rotate(55deg);opacity:0.88;">
+        <use href="#kathgolap-bud" width="60" height="60"/>
+      </svg>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- 3. THE BIRTHDAY DEDICATION -->
+    <section class="dedication-section" id="dedication">
+      <div class="container-narrow reveal">
+        <span class="eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+          Birthday Dedication
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+        </span>
+        <h2 class="section-title">Today, the world celebrates you.</h2>
+
+        <div class="dedication-body">
+          <p class="drop-cap">
+            There is a particular kind of quiet grace that belongs to today, not because the calendar demands a celebration, but because another year ago the world became slightly more interesting, slightly warmer, and infinitely more thoughtful than it had been before you arrived. Every person moves through time in their own rhythm, yet some people seem to leave light on the edges of ordinary days without ever raising their voice to announce it. You are unmistakably one of them.
+          </p>
+          <p>
+            What makes celebrating <span data-recipient-inline>you</span> feel different from an ordinary birthday wish is how completely impossible it is to summarize you with convenient compliments. It is not merely your kindness—though it is real and unhurried—nor simply your individuality, though there is a rare integrity in how genuinely yourself you remain. It is the whole quiet architecture of your personality: the way you think, the care you place in small things, the honesty of your presence, and the effortless dignity with which you carry your own mind and heart.
+          </p>
+          <p>
+            So as this new year begins, I hope it meets you gently. I wish you mornings that feel unhurried and evenings where your mind can rest without carrying what does not belong to it. I wish you the kind of genuine happiness that does not need an audience, unexpected doors opening toward the dreams you keep close, and memories built so carefully that years from now they still feel warm when you return to them. May your days hold countless unforced reasons to smile—and may you always realize how deeply your existence is worth celebrating.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merged Divider B: Hairline Gold Rule + Kathgolap Blossom -->
+    <div class="section-divider reveal" aria-hidden="true">
+      <div class="divider-line"></div>
+      <svg width="42" height="42" viewBox="0 0 100 100" style="flex-shrink:0;">
+        <use href="#kathgolap-bloom" width="100" height="100"/>
+      </svg>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- 4. THE LETTER — "Things Words Never Quite Explain" -->
+    <section class="letter-section" id="letter">
+      <div class="container-narrow reveal">
+        <article class="letter-sheet">
+          <!-- Faint Constellation Stars in Top-Right Corner -->
+          <svg class="letter-constellation-corner" viewBox="0 0 120 70" fill="none" aria-hidden="true">
+            <path d="M12 46 L48 22 L84 36 L108 12" stroke="#C9A96E" stroke-width="0.7" stroke-opacity="0.5"/>
+            <circle cx="12" cy="46" r="1.8" fill="#C9A96E"/>
+            <circle cx="48" cy="22" r="2.4" fill="#DFC694" class="twinkle"/>
+            <circle cx="84" cy="36" r="1.8" fill="#C9A96E" class="twinkle d2"/>
+            <circle cx="108" cy="12" r="2.2" fill="#C9A96E"/>
+          </svg>
+
+          <!-- Soft Pressed-Kathgolap Watermark in Bottom-Right -->
+          <svg class="letter-watermark" viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#kathgolap-bloom" width="100" height="100"/>
+          </svg>
+
+          <header class="letter-header">
+            <div class="letter-date" id="letter-date">Written quietly, for your birthday</div>
+            <h2 class="section-title" style="font-size:clamp(1.9rem,4vw,2.75rem);margin-bottom:0.4rem;">
+              Things Words Never Quite Explain
+            </h2>
+            <div style="width:68px;height:1px;background:var(--gold);margin:0.8rem auto 0;opacity:0.65;"></div>
+          </header>
+
+          <div class="letter-content">
+            <p class="letter-salutation" id="letter-salutation">To someone extraordinarily rare,</p>
+
+            <p>
+              I have spent a surprising amount of time realizing how inadequate language becomes the moment you try to describe a person who genuinely matters. We tend to collect adjectives as though they were jars on a shelf—<em>kind, thoughtful, bright, remarkable</em>—and yet when you place them side by side in front of someone truly distinct, they fall quiet. They describe an outline, never the feeling of standing in the presence of the real thing.
+            </p>
+            <p>
+              Perhaps that is because some people do not arrive in our lives like headlines; they arrive like a shift in the weather after a long season. Nothing announces them dramatically, and yet suddenly the air feels clearer. You notice the way an ordinary afternoon becomes easier to remember simply because they happened to exist inside it. You notice how little effort it takes to value someone when their presence asks for nothing except to be appreciated for what it genuinely is.
+            </p>
+            <p>
+              There is a quiet beauty in simply knowing someone exists in the same stretch of time as you. In a world that moves too quickly and forgets too easily, it feels strangely grounding to know that there is someone out there carrying their own thoughts, their own dreams, and their own way of looking at things—like a white blossom opening quietly after rain, fragrant without trying to prove anything to the garden around it. You don’t need a grand occasion to notice flowers like that; you only need the patience to pay attention.
+            </p>
+            <p>
+              I think we often underestimate the significance of the unremarkable details. People speak of milestones as if a life were only made of big chapters, when in truth it is stitched together by fleeting minutes, quiet pauses, small kindnesses, and conversations that refuse to leave your mind long after they end. Some people leave traces in those small spaces without ever realizing how vividly they are kept there.
+            </p>
+            <p>
+              And there is something strangely peaceful about admiring someone without needing to turn it into a speech or an expectation. Like looking up at a familiar constellation—you do not need to reach for it or rearrange the sky to be grateful that it is where it is. It is enough that it shines, enough that time keeps turning quietly around it, enough to wish quietly from a respectful distance that the night remains kind to it.
+            </p>
+            <p>
+              If I am being completely honest, one of the simplest, most unselfish forms of happiness I know is simply seeing you happy. Not the polite kind of happiness people wear for photographs, but the genuine, unguarded kind—the ease that comes when things align in your favor, when your efforts are met with grace, when you feel understood without having to translate yourself. You deserve days that give you that feeling over and over again.
+            </p>
+            <p>
+              Time has a way of rewriting most things, softening edges and quietly shifting what we once thought permanent. Yet I suspect the appreciation held in this little corner of the internet will outlast the calendar page it was written on. Some people simply become an unspoken part of ordinary days—quietly, honestly, and far more meaningfully than they may ever realize.
+            </p>
+            <p>
+              So today, without demanding anything, without asking for answers, and without trying to say more than belongs here, I only wanted to leave you a place that says: <em>you are noticed, you are valued, and the world is undeniably gentler with you in it.</em>
+            </p>
+          </div>
+
+          <footer class="letter-signoff">
+            <p class="closing-line">With quiet admiration and every good wish,</p>
+            <p class="signature" id="letter-signature">Someone cheering softly for you</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Merged Divider A -->
+    <div class="section-divider reveal" aria-hidden="true">
+      <div class="divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 60 60" style="transform:rotate(-55deg);opacity:0.85;">
+        <use href="#kathgolap-bud" width="60" height="60"/>
+      </svg>
+      <svg width="72" height="26" viewBox="0 0 80 28" fill="none">
+        <path d="M6 12 L28 20 L52 8 L74 16" stroke="#C9A96E" stroke-width="0.9" stroke-opacity="0.7"/>
+        <circle cx="6" cy="12" r="2" fill="#C9A96E"/>
+        <circle cx="28" cy="20" r="2.4" fill="#DFC694" class="twinkle d2"/>
+        <circle cx="52" cy="8" r="2.6" fill="#C9A96E" class="twinkle"/>
+        <circle cx="74" cy="16" r="1.9" fill="#C9A96E"/>
+      </svg>
+      <svg width="24" height="24" viewBox="0 0 60 60" style="transform:rotate(55deg);opacity:0.85;">
+        <use href="#kathgolap-bud" width="60" height="60"/>
+      </svg>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- 5. THE LITTLE THINGS — Interactive Flip Cards -->
+    <section class="cards-section" id="little-things">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+            Observations
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+          </span>
+          <h2 class="section-title">Perhaps It’s the Little Things.</h2>
+          <p class="section-subtitle">Click or tap any card to turn it over and read the quiet thought kept on the other side.</p>
+        </div>
+
+        <div class="cards-grid" id="cards-grid"></div>
+
+        <div class="section-tools edit-only reveal">
+          <button class="soft-pill-btn" id="add-card-btn" type="button">+ Add a Personal Observation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merged Divider B -->
+    <div class="section-divider reveal" aria-hidden="true">
+      <div class="divider-line"></div>
+      <svg width="40" height="40" viewBox="0 0 100 100" style="flex-shrink:0;">
+        <use href="#kathgolap-bloom" width="100" height="100"/>
+      </svg>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- 6. THE PHOTO EXPERIENCE — Polaroid Editorial Gallery -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+            Keepsake Frames
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+          </span>
+          <h2 class="section-title">Moments Worth Keeping</h2>
+          <p class="section-subtitle">Frames held gently for real photographs—untouched, unfiltered, and kept exactly as they are.</p>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+
+        <div class="section-tools edit-only reveal">
+          <button class="soft-pill-btn" id="customize-gallery-btn" type="button">Customize Gallery</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merged Divider A -->
+    <div class="section-divider reveal" aria-hidden="true">
+      <div class="divider-line"></div>
+      <svg width="24" height="24" viewBox="0 0 60 60" style="transform:rotate(-55deg);opacity:0.85;">
+        <use href="#kathgolap-bud" width="60" height="60"/>
+      </svg>
+      <svg width="74" height="26" viewBox="0 0 80 28" fill="none">
+        <path d="M6 16 L24 8 L48 18 L74 10" stroke="#C9A96E" stroke-width="0.9" stroke-opacity="0.7"/>
+        <circle cx="6" cy="16" r="1.9" fill="#C9A96E"/>
+        <circle cx="24" cy="8" r="2.5" fill="#DFC694" class="twinkle"/>
+        <circle cx="48" cy="18" r="2.2" fill="#C9A96E" class="twinkle d3"/>
+        <circle cx="74" cy="10" r="2" fill="#C9A96E"/>
+      </svg>
+      <svg width="24" height="24" viewBox="0 0 60 60" style="transform:rotate(55deg);opacity:0.85;">
+        <use href="#kathgolap-bud" width="60" height="60"/>
+      </svg>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- 7. A COLLECTION OF WISHES -->
+    <section class="wishes-section" id="wishes">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+            A Constellation of Hopes
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+          </span>
+          <h2 class="section-title">Things I Hope Life Gives You.</h2>
+          <p class="section-subtitle">Select any note to open the quiet reflection beneath it.</p>
+        </div>
+
+        <div class="wishes-wrap reveal">
+          <svg class="wishes-constellation-line" viewBox="0 0 1000 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M60 80 Q280 20 500 120 T940 90" stroke="#C9A96E" stroke-width="1" stroke-dasharray="4 6"/>
+            <path d="M80 330 Q340 260 580 350 T920 270" stroke="#C9A96E" stroke-width="1" stroke-dasharray="4 6"/>
+          </svg>
+          <div class="wishes-grid" id="wishes-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merged Divider B -->
+    <div class="section-divider reveal" aria-hidden="true">
+      <div class="divider-line"></div>
+      <svg width="38" height="38" viewBox="0 0 100 100" style="flex-shrink:0;">
+        <use href="#kathgolap-bloom" width="100" height="100"/>
+      </svg>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- 8. A SECRET LITTLE SECTION — Closed Bud Unfolding into Full Kathgolap -->
+    <section class="secret-section" id="secret">
+      <div class="container reveal">
+        <div class="secret-card">
+          <span class="eyebrow" style="margin-bottom:0.5rem;">A quiet note kept at the end</span>
+          <h2 class="section-title" style="font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:1.2rem;">One Last Thing...</h2>
+
+          <button class="secret-trigger-btn" id="secret-trigger-btn" type="button" aria-expanded="false" aria-controls="secret-chamber">
+            <span class="secret-medallion">
+              <!-- Closed Spiral Kathgolap Bud -->
+              <svg class="secret-bud-svg" viewBox="0 0 60 60" aria-hidden="true">
+                <use href="#kathgolap-bud" width="60" height="60"/>
+              </svg>
+              <!-- Radiant Unfolded 5-Petal Kathgolap + Starlight -->
+              <svg class="secret-bloom-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="16" cy="20" r="2.2" fill="#C9A96E"/>
+                <circle cx="84" cy="18" r="2" fill="#DFC694"/>
+                <circle cx="86" cy="82" r="2.4" fill="#C9A96E"/>
+                <circle cx="14" cy="80" r="1.8" fill="#DFC694"/>
+                <use href="#kathgolap-bloom" width="100" height="100"/>
+              </svg>
+            </span>
+            <span class="secret-cta-pill" id="secret-cta-label">Open this last note</span>
+          </button>
+
+          <div class="secret-chamber" id="secret-chamber" aria-hidden="true">
+            <p id="secret-message-text"></p>
+            <p class="secret-whisper">No reply needed. Just keep this somewhere safe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. THE CLOSING — Celestial Arc + Blooming Kathgolap Branch -->
+    <section class="closing-section" id="closing">
+      <div class="container reveal">
+        <span class="eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+          Until Every Next Birthday
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+        </span>
+        <h2 class="section-title">Happy Birthday, You Extraordinary Human.</h2>
+
+        <div class="closing-body">
+          <p>
+            If you ever forget how genuinely remarkable you are, or if a difficult day tries to convince you that you are anything less than deeply appreciated, I hope you remember that this little page exists—written calmly, meant honestly, and kept quietly for whenever you feel like returning to it.
+          </p>
+          <p>
+            Keep choosing the things that make you feel like yourself. Keep protecting your peace. And never apologize for the depth with which you care, the curiosity with which you see the world, or the quiet light you bring into spaces simply by being in them.
+          </p>
+        </div>
+
+        <p class="closing-quote">
+          “May this year be as beautiful as the happiness you unknowingly bring into the little corners of life.”
+        </p>
+
+        <!-- Merged Celestial Arc & Blooming Kathgolap Branch Finale -->
+        <svg class="closing-finale-svg" viewBox="0 0 380 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Arched Golden Constellation Sky -->
+          <path d="M36 96 Q190 4 344 96" stroke="#C9A96E" stroke-width="0.9" stroke-dasharray="4 5" stroke-opacity="0.72"/>
+          <path d="M72 68 L128 36 L190 22 L252 38 L308 68" stroke="#C9A96E" stroke-width="0.75" stroke-opacity="0.5"/>
+          <circle cx="72" cy="68" r="2.2" fill="#C9A96E" class="twinkle"/>
+          <circle cx="128" cy="36" r="2.6" fill="#DFC694" class="twinkle d2"/>
+          <circle cx="190" cy="22" r="3.2" fill="#DFC694" class="twinkle"/>
+          <circle cx="252" cy="38" r="2.6" fill="#C9A96E" class="twinkle d3"/>
+          <circle cx="308" cy="68" r="2.2" fill="#C9A96E" class="twinkle d2"/>
+          <!-- Symmetrical Pair of Arching Kathgolap Branches -->
+          <g transform="translate(10,36) scale(0.72)">
+            <use href="#kathgolap-celestial-sprig" width="240" height="190"/>
+          </g>
+          <g transform="translate(370,36) scale(-0.72,0.72)">
+            <use href="#kathgolap-celestial-sprig" width="240" height="190"/>
+          </g>
+          <!-- Center Luminous Kathgolap Resting Below -->
+          <use href="#kathgolap-bloom" x="160" y="114" width="60" height="60"/>
+        </svg>
+
+        <div class="section-tools">
+          <button class="soft-pill-btn" id="replay-envelope-btn" type="button">Replay Opening Envelope</button>
+        </div>
+
+        <p class="colophon">Crafted with patience, warm ivory paper, starlight, and Kathgolap · A Universe of Her Own</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet Bottom-Left Personalize / Export Trigger -->
+  <button id="personalize-btn" type="button" title="Personalize or Export Config">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/>
+    </svg>
+    <span>Personalize</span>
+  </button>
+
+  <!-- Fixed Bottom-Right Ambient Music Pill (NO AUTOPLAY) -->
+  <button id="music-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient piano soundtrack">
+    <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="music-label">Play Music</span>
+  </button>
+
+  <!-- Full-Screen Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close lightbox">&times;</button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-caption" id="lb-caption"></div>
+      <div class="lightbox-meta" id="lb-meta"></div>
+    </div>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <!-- Card Edit Modal -->
+  <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <div class="modal-panel">
+      <h3 id="card-modal-title">Edit Observation Card</h3>
+      <p class="modal-note">Customize the front title, subtitle, and back reflection. Saved automatically in your browser.</p>
+      <div class="field-group">
+        <label for="card-input-title">Front Title</label>
+        <input type="text" id="card-input-title" maxlength="60" />
+      </div>
+      <div class="field-group">
+        <label for="card-input-subtitle">Front Subtitle</label>
+        <input type="text" id="card-input-subtitle" maxlength="120" />
+      </div>
+      <div class="field-group">
+        <label for="card-input-body">Back Reflection</label>
+        <textarea id="card-input-body" maxlength="380"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="soft-pill-btn" id="card-delete-btn" type="button" style="margin-right:auto;display:none;color:var(--burgundy);">Delete</button>
+        <button class="soft-pill-btn" id="card-cancel-btn" type="button">Cancel</button>
+        <button class="soft-pill-btn" id="card-save-btn" type="button" style="background:var(--burgundy);color:var(--ivory);border-color:var(--burgundy);">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Customize Modal -->
+  <div class="modal-backdrop" id="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title">
+    <div class="modal-panel">
+      <h3 id="gallery-modal-title">Customize Gallery</h3>
+      <p class="modal-note">
+        Upload photos to preview locally in this browser. For permanent public sharing on Netlify Free or GitHub Pages, place image files alongside <code>index.html</code> and list their paths in <code>SITE_CONFIG.photos</code>.
+      </p>
+      <label class="drop-zone" id="drop-zone">
+        <input type="file" id="photo-file-input" accept="image/*" multiple style="display:none;" />
+        Click to choose photographs or drag &amp; drop them here
+      </label>
+      <div class="gallery-edit-list" id="gallery-edit-list"></div>
+      <div class="modal-actions">
+        <button class="soft-pill-btn" id="gallery-close-btn" type="button" style="background:var(--burgundy);color:var(--ivory);border-color:var(--burgundy);">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalize & Export Config Modal -->
+  <div class="modal-backdrop" id="personalize-modal" role="dialog" aria-modal="true" aria-labelledby="personalize-modal-title">
+    <div class="modal-panel">
+      <h3 id="personalize-modal-title">Personalize &amp; Export Config</h3>
+      <p class="modal-note">
+        Preview mode hides all Edit / Customize buttons so you can experience the gift exactly as she will. Export copies your updated <code>SITE_CONFIG</code> JSON for pasting into <code>index.html</code>.
+      </p>
+      <div class="field-group">
+        <label style="display:flex;align-items:center;gap:0.6rem;text-transform:none;letter-spacing:0.02em;cursor:pointer;">
+          <input type="checkbox" id="preview-mode-toggle" />
+          Recipient Preview Mode (hide edit controls)
+        </label>
+      </div>
+      <div class="field-group">
+        <label for="cfg-recipient">Recipient Name (optional)</label>
+        <input type="text" id="cfg-recipient" placeholder="Leave blank for timeless phrasing" />
+      </div>
+      <div class="field-group">
+        <label for="cfg-sender">Sender Name / Signature (optional)</label>
+        <input type="text" id="cfg-sender" placeholder="Someone cheering softly for you" />
+      </div>
+      <div class="modal-actions">
+        <button class="soft-pill-btn" id="export-config-btn" type="button">Copy SITE_CONFIG JSON</button>
+        <button class="soft-pill-btn" id="reset-local-btn" type="button">Reset Local Edits</button>
+        <button class="soft-pill-btn" id="personalize-save-btn" type="button" style="background:var(--burgundy);color:var(--ivory);border-color:var(--burgundy);">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Optional External Audio Element -->
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <script>
+    /* ======================================================================
+       CORE CONFIGURATION — Edit values here before deploying to Netlify/GitHub
+       ====================================================================== */
+    const SITE_CONFIG = {
+      recipientName: "", // Leave empty for tasteful universal phrasing
+      senderName: "",    // Optional signature shown at the end of the letter
+      birthdayDate: "A day worth keeping",
+      letterDate: "Written quietly, for your birthday",
+      audioSrc: "",      // Optional path/URL to MP3; blank uses procedural felt-piano loop
+
+      littleThings: [
+        {
+          id: "lt-1",
+          title: "The Unnoticed Habits",
+          subtitle: "The little things you probably don’t even notice about yourself.",
+          body: "Most people never realize how their smallest, most unguarded habits become the very things others remember most fondly. They aren’t rehearsed—and that is precisely why they stay."
+        },
+        {
+          id: "lt-2",
+          title: "Ordinary Conversations",
+          subtitle: "The way ordinary conversations quietly linger longer than expected.",
+          body: "Some talks end politely and fade by evening. Others settle gently in the back of your mind and make you smile hours later for no dramatic reason at all."
+        },
+        {
+          id: "lt-3",
+          title: "Unmistakably You",
+          subtitle: "The individuality that refuses to borrow anyone else’s outline.",
+          body: "It is rare to meet someone who remains thoroughly themselves without turning it into a performance. There is an effortless honesty in how you occupy your own life."
+        },
+        {
+          id: "lt-4",
+          title: "Quiet Details",
+          subtitle: "The small, fleeting details that deserve to be appreciated more carefully.",
+          body: "Like a white Kathgolap resting on damp earth after rain, the loveliest things rarely ask for attention. They simply reward the people who slow down enough to look."
+        },
+        {
+          id: "lt-5",
+          title: "Borrowed Sunlight",
+          subtitle: "The simple happiness that exists in seeing you genuinely happy.",
+          body: "There is a quiet relief in knowing the world is treating you gently. Seeing someone genuinely at ease is one of the rare gifts that asks nothing in return."
+        },
+        {
+          id: "lt-6",
+          title: "The Space You Hold",
+          subtitle: "The calm warmth some people bring into an ordinary day without trying.",
+          body: "You don’t need grand gestures to make a day feel lighter. Sometimes the simple fact of someone’s existence is enough to soften the edges of an otherwise busy week."
+        }
+      ],
+
+      photos: [
+        {
+          src: "",
+          caption: "A frame kept warm for a favorite photograph.",
+          dateLabel: "Frame 01",
+          rotation: -2.2
+        },
+        {
+          src: "",
+          caption: "Reserved for a moment worth returning to.",
+          dateLabel: "Frame 02",
+          rotation: 1.8
+        },
+        {
+          src: "",
+          caption: "An unhurried memory held in quiet light.",
+          dateLabel: "Frame 03",
+          rotation: -1.4
+        },
+        {
+          src: "",
+          caption: "Because some days deserve to be kept forever.",
+          dateLabel: "Frame 04",
+          rotation: 2.3
+        }
+      ],
+
+      wishes: [
+        {
+          title: "May you never have to question your worth.",
+          reflection: "Not on loud days, not on quiet ones, and never because someone else failed to notice what was always unmistakably there."
+        },
+        {
+          title: "May your dreams find their way into reality.",
+          reflection: "May the ambitions you carry quietly be met by timing, patience, and doors that open without demanding you shrink yourself."
+        },
+        {
+          title: "May happiness visit you in the most unexpected ways.",
+          reflection: "In small detours, unscheduled laughter, warm evenings, and good news that arrives right when you needed it most."
+        },
+        {
+          title: "May you always have reasons to be excited about tomorrow.",
+          reflection: "May the future feel less like something to survive and more like a room with open windows waiting for sunlight."
+        },
+        {
+          title: "May you find peace even on complicated days.",
+          reflection: "The kind of grounded calm that lets your shoulders drop and reminds you that you never have to carry everything at once."
+        },
+        {
+          title: "May life introduce you to beautiful places and extraordinary experiences.",
+          reflection: "Skies that make you pause, streets worth getting lost in, and stories that stay warm in your memory for decades."
+        },
+        {
+          title: "May you always be surrounded by people who appreciate you genuinely.",
+          reflection: "People who listen closely, celebrate your wins without hesitation, and handle your heart with the care it deserves."
+        }
+      ],
+
+      secretMessage: "There is a quiet truth that rarely finds its way into everyday conversation: some people become irreplaceable without ever making a sound about it. You don’t have to ask for space in someone’s thoughts—you simply exist, and suddenly a few corners of life feel gentler, brighter, and worth paying more attention to. I don’t need to label that feeling or turn it into anything heavy. I only wanted you to know, once and honestly, that having you in this chapter of the world is something I am quietly, endlessly grateful for."
+    };
+
+    /* ======================================================================
+       STATE & PERSISTENCE (localStorage)
+       ====================================================================== */
+    const STORAGE_KEY = "auoho_merged_state_v1";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(SITE_CONFIG);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(SITE_CONFIG),
+          ...parsed,
+          littleThings: Array.isArray(parsed.littleThings) ? parsed.littleThings : structuredClone(SITE_CONFIG.littleThings),
+          photos: Array.isArray(parsed.photos) ? parsed.photos : structuredClone(SITE_CONFIG.photos)
+        };
+      } catch {
+        return structuredClone(SITE_CONFIG);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          recipientName: state.recipientName,
+          senderName: state.senderName,
+          littleThings: state.littleThings,
+          photos: state.photos
+        }));
+      } catch {
+        showToast("Saved for this session (browser storage full).");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* ======================================================================
+       APPLY PERSONALIZED IDENTITY TEXT
+       ====================================================================== */
+    function applyIdentityText() {
+      document.getElementById("hero-date-tag").textContent = state.birthdayDate || SITE_CONFIG.birthdayDate;
+      document.getElementById("letter-date").textContent = state.letterDate || SITE_CONFIG.letterDate;
+
+      const name = (state.recipientName || "").trim();
+      document.getElementById("letter-salutation").textContent = name
+        ? `Dear ${name},`
+        : "To someone extraordinarily rare,";
+      document.querySelectorAll("[data-recipient-inline]").forEach(el => {
+        el.textContent = name ? name : "you";
+      });
+
+      const sender = (state.senderName || "").trim();
+      document.getElementById("letter-signature").textContent = sender
+        ? sender
+        : "Someone cheering softly for you";
+
+      document.getElementById("secret-message-text").textContent = state.secretMessage;
+    }
+
+    /* ======================================================================
+       1. OPENING 3D ENVELOPE INTERACTION
+       ====================================================================== */
+    const openingOverlay = document.getElementById("opening-overlay");
+    const envelope = document.getElementById("envelope");
+    const waxSealBtn = document.getElementById("wax-seal-btn");
+    const openHint = document.getElementById("open-hint");
+    const enterBtn = document.getElementById("enter-btn");
+    const chapterNav = document.getElementById("chapter-nav");
+
+    function openEnvelope() {
+      if (envelope.classList.contains("opened")) return;
+      envelope.classList.add("opened");
+      openHint.style.opacity = "0";
+      enterBtn.classList.add("visible");
+    }
+
+    function enterMainSite() {
+      openingOverlay.classList.add("dismissed");
+      document.body.classList.remove("opening-locked");
+      setTimeout(() => chapterNav.classList.add("visible"), 350);
+    }
+
+    envelope.addEventListener("click", openEnvelope);
+    envelope.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); }
+    });
+    waxSealBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      openEnvelope();
+    });
+    enterBtn.addEventListener("click", enterMainSite);
+
+    document.getElementById("replay-envelope-btn").addEventListener("click", () => {
+      envelope.classList.remove("opened");
+      openHint.style.opacity = "1";
+      enterBtn.classList.remove("visible");
+      chapterNav.classList.remove("visible");
+      openingOverlay.classList.remove("dismissed");
+      document.body.classList.add("opening-locked");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ======================================================================
+       2. AMBIENT CANVAS — Faint Golden Dust + Very Sparse Translucent Kathgolap Petals
+       ====================================================================== */
+    (function initAmbientCanvas() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("ambient-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = 1;
+      const particles = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const dustCount = Math.min(28, Math.floor(w / 48));
+      const petalCount = 7; // Intentionally sparse and unhurried
+
+      for (let i = 0; i < dustCount; i++) {
+        particles.push({
+          isPetal: false,
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.9 + Math.random() * 1.9,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -0.06 - Math.random() * 0.16,
+          alpha: 0.18 + Math.random() * 0.42,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      for (let i = 0; i < petalCount; i++) {
+        particles.push({
+          isPetal: true,
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 6 + Math.random() * 4.5,
+          vx: 0.14 + Math.random() * 0.16,
+          vy: 0.22 + Math.random() * 0.18,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.008,
+          alpha: 0.22 + Math.random() * 0.18,
+          sway: Math.random() * Math.PI * 2
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          ctx.save();
+          if (p.isPetal) {
+            p.sway += 0.01;
+            p.x += p.vx + Math.sin(p.sway) * 0.25;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y > h + 24) { p.y = -20; p.x = Math.random() * w; }
+            if (p.x > w + 24) p.x = -20;
+
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.alpha;
+            const grad = ctx.createRadialGradient(0, p.r * 0.5, 0.2, 0, 0, p.r * 1.4);
+            grad.addColorStop(0, "rgba(230, 184, 106, 0.72)");
+            grad.addColorStop(0.55, "rgba(255, 253, 249, 0.92)");
+            grad.addColorStop(1, "rgba(216, 160, 166, 0.55)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(0, p.r * 0.85);
+            ctx.bezierCurveTo(-p.r * 0.85, p.r * 0.2, -p.r * 0.65, -p.r, 0, -p.r);
+            ctx.bezierCurveTo(p.r * 0.65, -p.r, p.r * 0.85, p.r * 0.2, 0, p.r * 0.85);
+            ctx.fill();
+          } else {
+            p.phase += 0.018;
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+
+            ctx.globalAlpha = p.alpha * (0.55 + 0.45 * Math.sin(p.phase));
+            ctx.fillStyle = "#C9A96E";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* ======================================================================
+       3. SCROLL PROGRESS & REVEAL OBSERVER
+       ====================================================================== */
+    const progressBar = document.getElementById("reading-progress");
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+    /* ======================================================================
+       4. THE LITTLE THINGS — Flip Cards + Edit Modal
+       ====================================================================== */
+    const cardsGrid = document.getElementById("cards-grid");
+    let editingCardId = null;
+
+    function renderCards() {
+      cardsGrid.innerHTML = state.littleThings.map((card, i) => `
+        <div class="flip-card" data-id="${escapeHtml(card.id)}" tabindex="0" role="button" aria-label="Flip card: ${escapeHtml(card.title)}">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="card-top-meta">
+                <span>Observation ${String(i + 1).padStart(2, "0")}</span>
+                <svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#kathgolap-bloom" width="100" height="100"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title">${escapeHtml(card.title)}</h3>
+                <p class="card-subtitle">${escapeHtml(card.subtitle)}</p>
+              </div>
+              <div class="card-footer-row">
+                <span>Tap to read</span>
+                <button class="card-action-btn edit-only" type="button" data-edit-id="${escapeHtml(card.id)}">Edit</button>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="card-top-meta" style="color:var(--gold-light);">
+                <span>${escapeHtml(card.title)}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star"/></svg>
+              </div>
+              <p>${escapeHtml(card.body)}</p>
+              <div class="card-footer-row" style="color:rgba(250,246,240,0.72);">
+                <span>Tap to return</span>
+                <span>✦</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      cardsGrid.querySelectorAll(".flip-card").forEach(cardEl => {
+        cardEl.addEventListener("click", e => {
+          if (e.target.closest("[data-edit-id]")) return;
+          cardEl.classList.toggle("flipped");
+        });
+        cardEl.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            cardEl.classList.toggle("flipped");
+          }
+        });
+      });
+
+      cardsGrid.querySelectorAll("[data-edit-id]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          openCardModal(btn.dataset.editId);
+        });
+      });
+    }
+
+    const cardModal = document.getElementById("card-modal");
+    const cardTitleIn = document.getElementById("card-input-title");
+    const cardSubIn = document.getElementById("card-input-subtitle");
+    const cardBodyIn = document.getElementById("card-input-body");
+    const cardDeleteBtn = document.getElementById("card-delete-btn");
+
+    function openCardModal(id) {
+      editingCardId = id;
+      const existing = state.littleThings.find(c => c.id === id);
+      if (existing) {
+        document.getElementById("card-modal-title").textContent = "Edit Observation Card";
+        cardTitleIn.value = existing.title;
+        cardSubIn.value = existing.subtitle || "";
+        cardBodyIn.value = existing.body;
+        cardDeleteBtn.style.display = state.littleThings.length > 1 ? "inline-block" : "none";
+      } else {
+        document.getElementById("card-modal-title").textContent = "Add a Personal Observation";
+        cardTitleIn.value = "";
+        cardSubIn.value = "";
+        cardBodyIn.value = "";
+        cardDeleteBtn.style.display = "none";
+      }
+      cardModal.classList.add("open");
+    }
+
+    document.getElementById("add-card-btn").addEventListener("click", () => openCardModal(null));
+    document.getElementById("card-cancel-btn").addEventListener("click", () => cardModal.classList.remove("open"));
+    document.getElementById("card-save-btn").addEventListener("click", () => {
+      const title = cardTitleIn.value.trim();
+      const subtitle = cardSubIn.value.trim();
+      const body = cardBodyIn.value.trim();
+      if (!title || !body) { showToast("Please include a title and reflection."); return; }
+      if (editingCardId) {
+        const target = state.littleThings.find(c => c.id === editingCardId);
+        if (target) { target.title = title; target.subtitle = subtitle; target.body = body; }
+      } else {
+        state.littleThings.push({ id: `lt-${Date.now()}`, title, subtitle, body });
+      }
+      saveState();
+      renderCards();
+      cardModal.classList.remove("open");
+      showToast("Observation saved.");
+    });
+    cardDeleteBtn.addEventListener("click", () => {
+      state.littleThings = state.littleThings.filter(c => c.id !== editingCardId);
+      saveState();
+      renderCards();
+      cardModal.classList.remove("open");
+      showToast("Observation removed.");
+    });
+
+    /* ======================================================================
+       5. POLAROID GALLERY & LIGHTBOX
+       ====================================================================== */
+    const polaroidGrid = document.getElementById("polaroid-grid");
+    const lightbox = document.getElementById("lightbox");
+    let lbIndex = 0;
+
+    function renderGallery() {
+      polaroidGrid.innerHTML = state.photos.map((p, idx) => {
+        const tilt = typeof p.rotation === "number" ? p.rotation : (idx % 2 === 0 ? -1.8 : 1.9);
+        const bloomAccent = idx % 2 === 0
+          ? `<svg class="polaroid-corner-bloom tr" viewBox="0 0 100 100" aria-hidden="true"><use href="#kathgolap-bloom" width="100" height="100"/></svg>`
+          : `<svg class="polaroid-corner-bloom bl" viewBox="0 0 100 100" aria-hidden="true"><use href="#kathgolap-bloom" width="100" height="100"/></svg>`;
+        const media = p.src
+          ? `<img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption)}" loading="lazy" />`
+          : `<div class="polaroid-placeholder">
+               <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="opacity:0.65;">
+                 <use href="#kathgolap-bloom" width="100" height="100"/>
+               </svg>
+               <span>A frame kept warm<br/>for a real photograph</span>
+             </div>`;
+        return `
+          <figure class="polaroid" style="--tilt:${tilt}deg;" data-idx="${idx}" tabindex="0" role="button" aria-label="View frame ${idx + 1}">
+            ${bloomAccent}
+            <div class="polaroid-frame">${media}</div>
+            <figcaption>
+              <p class="polaroid-caption">${escapeHtml(p.caption)}</p>
+              <div class="polaroid-date">${escapeHtml(p.dateLabel || `Frame 0${idx + 1}`)}</div>
+            </figcaption>
+          </figure>
+        `;
+      }).join("");
+
+      polaroidGrid.querySelectorAll(".polaroid").forEach(el => {
+        const open = () => openLightbox(Number(el.dataset.idx));
+        el.addEventListener("click", open);
+        el.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
+    }
+
+    function openLightbox(idx) {
+      const photo = state.photos[idx];
+      if (!photo) return;
+      if (!photo.src) {
+        showToast("Click 'Customize Gallery' below to add a photograph here.");
+        return;
+      }
+      lbIndex = idx;
+      const img = document.getElementById("lb-img");
+      img.src = photo.src;
+      img.alt = photo.caption;
+      document.getElementById("lb-caption").textContent = photo.caption;
+      document.getElementById("lb-meta").textContent = `${photo.dateLabel || ""} · ${idx + 1} / ${state.photos.length}`;
+      lightbox.classList.add("open");
+    }
+
+    function stepLightbox(dir) {
+      const withSrc = state.photos.map((p, i) => ({ p, i })).filter(x => x.p.src);
+      if (!withSrc.length) return;
+      const pos = withSrc.findIndex(x => x.i === lbIndex);
+      const next = withSrc[(pos + dir + withSrc.length) % withSrc.length];
+      openLightbox(next.i);
+    }
+
+    document.getElementById("lb-close").addEventListener("click", () => lightbox.classList.remove("open"));
+    document.getElementById("lb-prev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lb-next").addEventListener("click", () => stepLightbox(1));
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    document.addEventListener("keydown", e => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") lightbox.classList.remove("open");
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    /* Gallery Customizer Modal */
+    const galleryModal = document.getElementById("gallery-modal");
+    const galleryEditList = document.getElementById("gallery-edit-list");
+    const dropZone = document.getElementById("drop-zone");
+    const fileInput = document.getElementById("photo-file-input");
+
+    function renderGalleryEditor() {
+      galleryEditList.innerHTML = state.photos.map((p, i) => `
+        <div class="gallery-edit-item">
+          ${p.src
+            ? `<img src="${escapeHtml(p.src)}" alt="" />`
+            : `<div class="gallery-edit-thumb-empty">Empty</div>`}
+          <div style="display:flex;flex-direction:column;gap:0.35rem;">
+            <input type="text" data-cap-idx="${i}" value="${escapeHtml(p.caption)}" placeholder="Caption" />
+            <input type="text" data-date-idx="${i}" value="${escapeHtml(p.dateLabel || "")}" placeholder="Date / label" />
+          </div>
+          <button class="card-action-btn" type="button" data-del-photo="${i}">Remove</button>
+        </div>
+      `).join("");
+
+      galleryEditList.querySelectorAll("[data-cap-idx]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          state.photos[Number(inp.dataset.capIdx)].caption = inp.value;
+          saveState();
+          renderGallery();
+        });
+      });
+      galleryEditList.querySelectorAll("[data-date-idx]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          state.photos[Number(inp.dataset.dateIdx)].dateLabel = inp.value;
+          saveState();
+          renderGallery();
+        });
+      });
+      galleryEditList.querySelectorAll("[data-del-photo]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.photos.splice(Number(btn.dataset.delPhoto), 1);
+          saveState();
+          renderGallery();
+          renderGalleryEditor();
+        });
+      });
+    }
+
+    function handlePhotoFiles(files) {
+      Array.from(files).forEach(file => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const emptyIdx = state.photos.findIndex(p => !p.src);
+          if (emptyIdx >= 0) {
+            state.photos[emptyIdx].src = ev.target.result;
+          } else {
+            state.photos.push({
+              src: ev.target.result,
+              caption: "A moment worth keeping.",
+              dateLabel: `Frame ${String(state.photos.length + 1).padStart(2, "0")}`,
+              rotation: (Math.random() * 4 - 2).toFixed(1) * 1
+            });
+          }
+          saveState();
+          renderGallery();
+          renderGalleryEditor();
+          showToast("Photograph added.");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("customize-gallery-btn").addEventListener("click", () => {
+      renderGalleryEditor();
+      galleryModal.classList.add("open");
+    });
+    document.getElementById("gallery-close-btn").addEventListener("click", () => galleryModal.classList.remove("open"));
+    fileInput.addEventListener("change", () => handlePhotoFiles(fileInput.files));
+    dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      handlePhotoFiles(e.dataTransfer.files);
+    });
+
+    /* ======================================================================
+       6. WISHES CONSTELLATION NOTES
+       ====================================================================== */
+    const wishesGrid = document.getElementById("wishes-grid");
+    const openedWishes = new Set();
+
+    function renderWishes() {
+      wishesGrid.innerHTML = state.wishes.map((w, i) => `
+        <div class="wish-note ${openedWishes.has(i) ? "opened" : ""}" data-wish="${i}" tabindex="0" role="button" aria-expanded="${openedWishes.has(i)}">
+          <svg class="wish-bloom-node" viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#kathgolap-bloom" width="100" height="100"/>
+          </svg>
+          <span class="wish-num">Wish 0${i + 1}</span>
+          <h3 class="wish-headline">${escapeHtml(w.title)}</h3>
+          <div class="wish-reflection">${escapeHtml(w.reflection)}</div>
+        </div>
+      `).join("");
+
+      wishesGrid.querySelectorAll(".wish-note").forEach(el => {
+        const toggle = () => {
+          const i = Number(el.dataset.wish);
+          if (openedWishes.has(i)) openedWishes.delete(i);
+          else openedWishes.add(i);
+          el.classList.toggle("opened");
+          el.setAttribute("aria-expanded", String(openedWishes.has(i)));
+        };
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      });
+    }
+
+    /* ======================================================================
+       7. SECRET CHAMBER — Spiral Bud Unfolding into Full Kathgolap
+       ====================================================================== */
+    const secretBtn = document.getElementById("secret-trigger-btn");
+    const secretChamber = document.getElementById("secret-chamber");
+    const secretCtaLabel = document.getElementById("secret-cta-label");
+
+    secretBtn.addEventListener("click", () => {
+      const isOpen = secretBtn.getAttribute("aria-expanded") === "true";
+      secretBtn.setAttribute("aria-expanded", String(!isOpen));
+      secretChamber.classList.toggle("open", !isOpen);
+      secretChamber.setAttribute("aria-hidden", String(isOpen));
+      secretCtaLabel.textContent = isOpen ? "Open this last note" : "Fold this note gently";
+    });
+
+    /* ======================================================================
+       8. PERSONALIZE & EXPORT CONFIG MODAL
+       ====================================================================== */
+    const personalizeModal = document.getElementById("personalize-modal");
+    const previewToggle = document.getElementById("preview-mode-toggle");
+    const cfgRecipient = document.getElementById("cfg-recipient");
+    const cfgSender = document.getElementById("cfg-sender");
+
+    document.getElementById("personalize-btn").addEventListener("click", () => {
+      previewToggle.checked = document.body.classList.contains("preview-mode");
+      cfgRecipient.value = state.recipientName || "";
+      cfgSender.value = state.senderName || "";
+      personalizeModal.classList.add("open");
+    });
+    document.getElementById("personalize-save-btn").addEventListener("click", () => {
+      document.body.classList.toggle("preview-mode", previewToggle.checked);
+      state.recipientName = cfgRecipient.value.trim();
+      state.senderName = cfgSender.value.trim();
+      saveState();
+      applyIdentityText();
+      personalizeModal.classList.remove("open");
+      showToast("Personalization updated.");
+    });
+    document.getElementById("reset-local-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(SITE_CONFIG);
+      applyIdentityText();
+      renderCards();
+      renderGallery();
+      personalizeModal.classList.remove("open");
+      showToast("Local edits cleared.");
+    });
+    document.getElementById("export-config-btn").addEventListener("click", () => {
+      const json = JSON.stringify({
+        recipientName: state.recipientName,
+        senderName: state.senderName,
+        birthdayDate: state.birthdayDate,
+        letterDate: state.letterDate,
+        audioSrc: state.audioSrc,
+        littleThings: state.littleThings,
+        photos: state.photos.map(p => ({ ...p, src: p.src && p.src.startsWith("data:") ? "" : p.src })),
+        wishes: state.wishes,
+        secretMessage: state.secretMessage
+      }, null, 2);
+      const ta = document.createElement("textarea");
+      ta.value = json;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("SITE_CONFIG JSON copied to clipboard.");
+    });
+
+    /* Close modals on backdrop click */
+    [cardModal, galleryModal, personalizeModal].forEach(m => {
+      m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
+    });
+
+    /* ======================================================================
+       9. AMBIENT MUSIC — External Audio or Procedural Web Audio Felt Piano
+       (Strictly NO autoplay — triggered solely by user click)
+       ====================================================================== */
+    const musicBtn = document.getElementById("music-toggle");
+    const musicLabel = document.getElementById("music-label");
+    const bgAudio = document.getElementById("bg-audio");
+    let isPlaying = false;
+    let audioCtx = null;
+    let pianoTimer = null;
+
+    const CHORDS = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 392.00]  // G6
+    ];
+    let chordIdx = 0;
+
+    function playFeltNote(freq, startTime, duration = 3.2, peak = 0.042) {
+      const osc = audioCtx.createOscillator();
+      const sub = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(freq * 0.5, startTime);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(680, startTime);
+      filter.frequency.exponentialRampToValueAtTime(320, startTime + duration);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(peak, startTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(filter);
+      sub.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(startTime);
+      sub.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+      sub.stop(startTime + duration + 0.05);
+    }
+
+    function schedulePianoChord() {
+      if (!audioCtx || !isPlaying) return;
+      const chord = CHORDS[chordIdx % CHORDS.length];
+      const now = audioCtx.currentTime;
+      chord.forEach((f, i) => playFeltNote(f, now + i * 0.42, 3.8, i === 0 ? 0.036 : 0.026));
+      chordIdx++;
+      pianoTimer = setTimeout(schedulePianoChord, 4400);
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (state.audioSrc && state.audioSrc.trim()) {
+        if (!isPlaying) {
+          bgAudio.src = state.audioSrc.trim();
+          bgAudio.play().catch(() => {});
+          isPlaying = true;
+        } else {
+          bgAudio.pause();
+          isPlaying = false;
+        }
+      } else {
+        if (!isPlaying) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx && AC) audioCtx = new AC();
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+          isPlaying = true;
+          schedulePianoChord();
+        } else {
+          isPlaying = false;
+          clearTimeout(pianoTimer);
+          if (audioCtx) audioCtx.suspend();
+        }
+      }
+      musicBtn.classList.toggle("playing", isPlaying);
+      musicBtn.setAttribute("aria-pressed", String(isPlaying));
+      musicLabel.textContent = isPlaying ? "Pause Music" : "Play Music";
+    });
+
+    /* ======================================================================
+       INITIALIZE
+       ====================================================================== */
+    applyIdentityText();
+    renderCards();
+    renderGallery();
+    renderWishes();
+  </script>
+</body>
+</html>
